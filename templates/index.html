@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <h4>Upload File Laporan</h4>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <input class="form-control" type="file" name="file" accept=".csv,.txt" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Upload</button>
+    </form>
+
+    <hr>
+    <h6>Contoh Prompt (untuk .txt)</h6>
+    <pre>Ringkas dan jelaskan isi laporan ini secara singkat untuk manajemen Bank Indonesia.</pre>
+  </div>
+
+  <div class="col-md-6">
+    <h5>Preview</h5>
+    {% if preview %}
+      <div class="border p-2 small">
+        {{ preview|safe }}
+      </div>
+
+      {% if file_info and file_info.type == 'csv' %}
+        <div class="mt-2">
+          <a class="btn btn-success" href="{{ url_for('dashboard') }}?filename={{ file_info.filename }}">Lihat Dashboard (Visualisasi)</a>
+        </div>
+      {% elif file_info and file_info.type == 'txt' %}
+        <div class="mt-2">
+          <a class="btn btn-success" href="{{ url_for('dashboard') }}?filename={{ file_info.filename }}">Analisis AI</a>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="text-muted">Belum ada file diupload.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

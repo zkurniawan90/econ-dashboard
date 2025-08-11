@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Dashboard: {{ filename }}</h4>
+
+{% if preview_html %}
+  <h6>Preview Data</h6>
+  <div class="mb-3">{{ preview_html|safe }}</div>
+{% endif %}
+
+{% if graphs %}
+  <div class="row">
+    {% if graphs.line_inflasi_suku %}
+      <div class="col-md-12 mb-4">
+        <div id="plot-line"></div>
+      </div>
+    {% endif %}
+    {% if graphs.bar_devisa_transaksi %}
+      <div class="col-md-12 mb-4">
+        <div id="plot-bar"></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    {% if graphs.line_inflasi_suku %}
+      var fig1 = {{ graphs.line_inflasi_suku | safe }};
+      Plotly.newPlot('plot-line', fig1.data, fig1.layout || {});
+    {% endif %}
+    {% if graphs.bar_devisa_transaksi %}
+      var fig2 = {{ graphs.bar_devisa_transaksi | safe }};
+      Plotly.newPlot('plot-bar', fig2.data, fig2.layout || {});
+    {% endif %}
+  </script>
+{% endif %}
+
+{% if ai_summary %}
+  <div class="card mb-3">
+    <div class="card-header">Ringkasan AI</div>
+    <div class="card-body">
+      <p>{{ ai_summary }}</p>
+      {% if ai_insights %}
+        <ul>
+        {% for it in ai_insights %}
+          <li>{{ it }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% if txt_preview %}
+  <h6>Preview Laporan (.txt)</h6>
+  <pre>{{ txt_preview }}</pre>
+{% endif %}
+
+{% endblock %}
